@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To the Love of My Life</title>
+    <meta name="description" content="A romantic journey for my wife">
+    <meta property="og:title" content="To the Love of My Life">
+    <meta property="og:description" content="A romantic journey for my wife">
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+
+    <style type="text/tailwindcss">
+    @layer theme {
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #ffe5ec;
+            --text-color: #590d22;
+        }
+    }
+
+    @layer base {
+        body {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+        }
+    }
+
+    @layer components {
+        .btn-primary {
+            @apply bg-[var(--primary-color)] text-white px-8 py-3 rounded-full font-bold text-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105;
+        }
+    }
+
+    @layer utilities {
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-in forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .trail-anim {
+            animation: trailFade 1s ease-out forwards;
+        }
+
+        @keyframes trailFade {
+            0% { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -150%) scale(1.5); }
+        }
+        
+        .pulse-heart {
+            animation: heartPulse 1.5s infinite;
+        }
+        
+        @keyframes heartPulse {
+            0% { transform: scale(1) translateX(-50%); }
+            14% { transform: scale(1.1) translateX(-45%); }
+            28% { transform: scale(1) translateX(-50%); }
+            42% { transform: scale(1.1) translateX(-45%); }
+            70% { transform: scale(1) translateX(-50%); }
+        }
+    }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel" src="components/FloatingHearts.js"></script>
+    <script type="text/babel" src="components/HeartTrail.js"></script>
+    <script type="text/babel" src="views/WelcomeScreen.js"></script>
+    <script type="text/babel" src="views/LoveStory.js"></script>
+    <script type="text/babel" src="views/ReasonsWhy.js"></script>
+    <script type="text/babel" src="views/Gallery.js"></script>
+    <script type="text/babel" src="views/SpecialMessage.js"></script>
+    <script type="text/babel" src="views/FinalScreen.js"></script>
+    <script type="text/babel" src="app.js"></script>
+</body>
+</html>
